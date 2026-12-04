@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TPM Artifacts - Hope Samuel</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+
+
+<nav class="nav" id="main-nav">
+  <div class="wrap">
+
+    <!-- LEFT: Name and title -->
+    <a href="index.html" class="wordmark" aria-label="Hope Samuel Home">
+      <div>
+        <span>Hope <span class="accent">Samuel</span></span>
+        <span class="wordmark-role">Technical Project Manager</span>
+      </div>
+    </a>
+
+    <!-- MIDDLE: Navigation links -->
+    <div class="navlinks" aria-label="Main navigation">
+      <a href="index.html" data-page="index.html">Home</a>
+      <a href="case-study.html" data-page="case-study.html">Case Study</a>
+      <a href="artifacts.html" data-page="artifacts.html">TPM Artifacts</a>
+      <a href="experience.html" data-page="experience.html">Experience</a>
+      <a href="contact.html" data-page="contact.html">Contact</a>
+    </div>
+
+    <!-- RIGHT: Buttons and profile picture -->
+    <div class="nav-actions">
+
+      <button id="theme-toggle" class="theme-toggle"
+        aria-label="Toggle Dark / Light Theme" title="Toggle theme">
+        <span id="theme-icon">☼</span>
+      </button>
+
+      <a href="contact.html" class="nav-hire-btn">
+        <span>Hire Hope</span>
+        <span>→</span>
+      </a>
+
+      <div class="nav-avatar-wrap">
+        <img
+          class="nav-avatar"
+          src="./Images/IMG-20260921-WA0000.jpg"
+          alt="Hope Samuel - Technical Project Manager"
+        >
+        <span class="nav-status-indicator" title="Open to Work"></span>
+      </div>
+
+      <button id="mobile-menu-btn" class="mobile-menu-btn"
+        aria-label="Toggle menu" aria-expanded="false">
+        ☰
+      </button>
+
+    </div>
+  </div>
+</nav>
+
+
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="case-study.html#case-study">Svello Case Study</a>
+    <a href="artifacts.html#artifacts">TPM Artifacts</a>
+    <a href="experience.html#experience">Experience</a>
+    <a href="contact.html#contact">Contact</a>
+    <button class="btn btn-primary open-resume-btn" style="margin-top:10px;width:100%;">View Resume</button>
+  </div>
+
+  <main id="main-content">
+<!-- ==================== LIVE TPM ARTIFACTS SHOWCASE ==================== -->
+  <section id="artifacts" class="artifacts-section">
+    <div class="wrap">
+      <div class="section-header">
+        <div class="kicker">Real Work Samples</div>
+        <h2 class="section-title">Production-Grade TPM Documentation &amp; Specs</h2>
+        <p class="section-copy">
+          Talk is cheap; great project management lives in the clarity of the documentation. Below are actual samples of user stories, acceptance criteria, WBS matrices, and risk registers I created for engineering squads.
+        </p>
+      </div>
+
+      <div class="artifact-tab-nav" role="tablist">
+        <button class="artifact-tab-btn active" data-artifact="story">📄 User Story &amp; Gherkin Acceptance Criteria</button>
+        <button class="artifact-tab-btn" data-artifact="wbs">📊 Work Breakdown Structure (WBS)</button>
+        <button class="artifact-tab-btn" data-artifact="risk">🛡️ Risk &amp; Mitigation Register</button>
+        <button class="artifact-tab-btn" data-artifact="dod">✅ Definition of Done (DoD) &amp; QA Gate</button>
+      </div>
+
+      <!-- Artifact 1: User Story -->
+      <div class="artifact-panel active" id="artifact-panel-story">
+        <div class="artifact-header">
+          <div class="artifact-header-title">
+            <span class="ticket-tag">JIRA-SVEL-204</span>
+            <span>Feature: Real-Time Property Match &amp; Transaction State Engine</span>
+          </div>
+          <div>
+            <span class="status-pill status-done">Merged to Production</span>
+          </div>
+        </div>
+        <div class="artifact-content">
+          <div class="story-spec-grid">
+            <div>
+              <div class="story-box" style="margin-bottom:20px;">
+                <h4>User Story (INVEST Compliant)</h4>
+                <p style="font-size:15px;color:var(--text-primary);line-height:1.6;">
+                  <strong>As an</strong> active property buyer using the Svello mobile app,<br>
+                  <strong>I want to</strong> view intelligent property match cards and swipe or tap to record my interest,<br>
+                  <strong>So that</strong> I can initiate offer negotiations with the listing agent without repetitive search friction.
+                </p>
+              </div>
+
+              <div class="story-box">
+                <h4>Technical Scope &amp; Edge Cases</h4>
+                <ul class="pipeline-deliverables-list" style="font-size:14px;gap:6px;">
+                  <li>Pre-fetch next 5 property cards into memory for instant swipe responsiveness.</li>
+                  <li>Handle currency display based on agent listing (SAR, USD, AED, INR).</li>
+                  <li>Graceful degradation when offline: queue swipe actions in SQLite and sync on reconnect.</li>
+                  <li>Trigger real-time push notification to listing agent via Firebase Cloud Messaging (FCM).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <div class="story-box">
+                <h4>Gherkin Acceptance Criteria (Given / When / Then)</h4>
+                <div class="gherkin-block">
+                  <span class="gherkin-keyword">Scenario 1:</span> Successful Match Acceptance<br>
+                  <span class="gherkin-keyword">Given</span> an authenticated buyer is viewing property match card "Aavkar Emerald"<br>
+                  <span class="gherkin-keyword">When</span> the buyer taps the green match checkmark or swipes right<br>
+                  <span class="gherkin-keyword">Then</span> the system emits a POST request to <code>/api/v1/matches/respond</code> with <code>action: "ACCEPT"</code><br>
+                  <span class="gherkin-keyword">And</span> an offer record in state <code>"Connected"</code> is created in the Agent's CRM<br>
+                  <span class="gherkin-keyword">And</span> the UI smoothly slides the next property card without latency.<br><br>
+                  <span class="gherkin-keyword">Scenario 2:</span> Network Failure Resilience<br>
+                  <span class="gherkin-keyword">Given</span> the buyer loses cellular connectivity during a match swipe<br>
+                  <span class="gherkin-keyword">When</span> the swipe action completes<br>
+                  <span class="gherkin-keyword">Then</span> store the swipe payload in local cache with timestamp<br>
+                  <span class="gherkin-keyword">And</span> display subtle offline indicator "Saved. Will sync once online"<br>
+                  <span class="gherkin-keyword">And</span> auto-retry sync once connectivity returns without duplicate records.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artifact 2: WBS Table -->
+      <div class="artifact-panel" id="artifact-panel-wbs">
+        <div class="artifact-header">
+          <div class="artifact-header-title">
+            <span class="ticket-tag">WBS-REL-03</span>
+            <span>Multi-Platform Work Breakdown Structure &amp; Squad Ownership</span>
+          </div>
+          <div>
+            <span class="status-pill status-progress">Sprint 14 Cadence</span>
+          </div>
+        </div>
+        <div class="artifact-content">
+          <div class="wbs-table-wrap">
+            <table class="wbs-table">
+              <thead>
+                <tr>
+                  <th>WBS ID</th>
+                  <th>Platform / Layer</th>
+                  <th>Epic / Work Package</th>
+                  <th>Squad Owner</th>
+                  <th>Dependencies</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1.1.0</strong></td>
+                  <td>Backend API</td>
+                  <td>Multi-currency Offer State Machine (SAR/USD)</td>
+                  <td>Backend Core</td>
+                  <td>Database migration schema</td>
+                  <td><span class="status-pill status-done">Delivered</span></td>
+                </tr>
+                <tr>
+                  <td><strong>1.2.0</strong></td>
+                  <td>Buyer Mobile (RN)</td>
+                  <td>Interactive Match Swipe Card Deck &amp; Cache</td>
+                  <td>Mobile Squad A</td>
+                  <td>1.1.0 (API contract)</td>
+                  <td><span class="status-pill status-done">Delivered</span></td>
+                </tr>
+                <tr>
+                  <td><strong>1.3.0</strong></td>
+                  <td>Agent Mobile (RN)</td>
+                  <td>Real-Time Listing Requests &amp; Notification Hub</td>
+                  <td>Mobile Squad B</td>
+                  <td>Firebase FCM Setup</td>
+                  <td><span class="status-pill status-done">Delivered</span></td>
+                </tr>
+                <tr>
+                  <td><strong>1.4.0</strong></td>
+                  <td>Agent Web Portal</td>
+                  <td>Property CRM &amp; Multi-status Offer Pipeline</td>
+                  <td>Web Squad</td>
+                  <td>1.1.0 (REST endpoints)</td>
+                  <td><span class="status-pill status-done">Delivered</span></td>
+                </tr>
+                <tr>
+                  <td><strong>1.5.0</strong></td>
+                  <td>Admin Console</td>
+                  <td>Global Traffic &amp; Conversion Analytics Engine</td>
+                  <td>Analytics Squad</td>
+                  <td>Data pipeline aggregation</td>
+                  <td><span class="status-pill status-done">Delivered</span></td>
+                </tr>
+                <tr>
+                  <td><strong>1.6.0</strong></td>
+                  <td>Security &amp; Legal</td>
+                  <td>GDPR User Consent &amp; Deletion Compliance</td>
+                  <td>DevOps &amp; Compliance</td>
+                  <td>User DB retention policy</td>
+                  <td><span class="status-pill status-done">Delivered</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artifact 3: Risk Register -->
+      <div class="artifact-panel" id="artifact-panel-risk">
+        <div class="artifact-header">
+          <div class="artifact-header-title">
+            <span class="ticket-tag">RISK-REG-01</span>
+            <span>Technical Risk &amp; Mitigation Register</span>
+          </div>
+          <div>
+            <span class="status-pill status-done">All Risks Controlled</span>
+          </div>
+        </div>
+        <div class="artifact-content">
+          <div class="wbs-table-wrap">
+            <table class="wbs-table">
+              <thead>
+                <tr>
+                  <th>Risk ID</th>
+                  <th>Identified Risk &amp; Impact</th>
+                  <th>Likelihood / Severity</th>
+                  <th>Mitigation Strategy Executed</th>
+                  <th>TPM Resolution</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>RSK-01</strong></td>
+                  <td>Apple App Store rejection due to missing Sign in with Apple parity.</td>
+                  <td>High / Critical</td>
+                  <td>Added Apple Auth story directly into MVP sprint; verified against Apple Review Guideline 4.8.</td>
+                  <td><span class="status-pill status-done">Passed 1st Review</span></td>
+                </tr>
+                <tr>
+                  <td><strong>RSK-02</strong></td>
+                  <td>Offer state conflict when Agent and Buyer update status simultaneously.</td>
+                  <td>Medium / High</td>
+                  <td>Implemented optimistic locking and idempotent state update APIs with backend lead.</td>
+                  <td><span class="status-pill status-done">Zero Race Conditions</span></td>
+                </tr>
+                <tr>
+                  <td><strong>RSK-03</strong></td>
+                  <td>High latency in Property Matching feed on 3G cellular connections in Saudi Arabia.</td>
+                  <td>High / Medium</td>
+                  <td>Introduced edge image CDN compression, paginated cursor batching, and local memory caching.</td>
+                  <td><span class="status-pill status-done">Load Time &lt; 650ms</span></td>
+                </tr>
+                <tr>
+                  <td><strong>RSK-04</strong></td>
+                  <td>GDPR non-compliance for international EU property investors.</td>
+                  <td>Medium / Critical</td>
+                  <td>Built automated one-click account deletion and explicit marketing consent checkboxes.</td>
+                  <td><span class="status-pill status-done">100% Compliant</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artifact 4: Definition of Done -->
+      <div class="artifact-panel" id="artifact-panel-dod">
+        <div class="artifact-header">
+          <div class="artifact-header-title">
+            <span class="ticket-tag">QG-DOD-2026</span>
+            <span>Squad Definition of Done (DoD) Checklist</span>
+          </div>
+          <div>
+            <span class="status-pill status-done">Enforced on all PRs</span>
+          </div>
+        </div>
+        <div class="artifact-content">
+          <div class="story-spec-grid">
+            <div class="story-box">
+              <h4>Engineering Quality Gates</h4>
+              <ul class="pipeline-deliverables-list" style="font-size:14px;gap:10px;">
+                <li>Unit test code coverage &gt; 80% with all CI automated builds passing.</li>
+                <li>API endpoints documented in Swagger / Postman collection with response codes.</li>
+                <li>Code reviewed and approved by at least one Senior Staff Engineer.</li>
+                <li>No security vulnerabilities or unencrypted credentials in repository.</li>
+              </ul>
+            </div>
+            <div class="story-box">
+              <h4>Product, QA &amp; Release Gates</h4>
+              <ul class="pipeline-deliverables-list" style="font-size:14px;gap:10px;">
+                <li>All Gherkin acceptance criteria verified and signed off on Staging environment.</li>
+                <li>Cross-device testing completed: iOS (iPhone 13 to 15), Android (Samsung, Pixel), Chrome/Safari.</li>
+                <li>Telemetry analytics events firing properly to Mixpanel / Google Analytics.</li>
+                <li>Zero open P0 (Blocker) or P1 (Critical) defects before release branch cut.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <strong style="font-family:var(--font-heading);font-size:20px;color:var(--text-primary);">Hope Samuel</strong>
+          <p style="font-size:14px;color:var(--text-muted);margin-top:4px;">
+            Technical Project Manager &amp; Delivery Lead · Bridging Design &amp; Scalable Engineering
+          </p>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;">
+          <button class="btn btn-secondary btn-sm open-resume-btn">Print Resume (PDF)</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Hope Samuel. Crafted with precision for high-growth tech teams.
+        </div>
+        <div>
+          Case Study based on real-world delivery of the Svello (Swap Space) ecosystem.
+        </div>
+        <button id="back-to-top" class="back-to-top-btn">
+          <span>Back to Top</span>
+          <span>↑</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== RESUME MODAL (PRINT READY) ==================== -->
+  <div class="resume-modal" id="resume-modal" role="dialog" aria-modal="true">
+    <div class="resume-container">
+      <div class="resume-actions-bar">
+        <div>
+          <h2 style="font-size:24px;">Hope Odion Samuel</h2>
+          <p style="color:var(--accent-teal);font-weight:600;font-size:14px;">Technical Project Manager &amp; Delivery Lead</p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-primary btn-sm" id="print-resume-btn">
+            <span>Print / Save as PDF</span>
+            <span>🖨️</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="close-resume-btn">Close ✕</button>
+        </div>
+      </div>
+
+      <!-- Resume Content -->
+      <div style="font-size:14px;color:var(--text-secondary);line-height:1.7;">
+        <div style="margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border-subtle);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;">
+          <span>📧 <strong>samuelhopes8072@gmail.com</strong></span>
+          <span>📞 <strong>+234 703 280 8982</strong></span>
+          <span>🔗 <strong>linkedin.com/in/hope-odion-samuel920b7220</strong></span>
+          <span>📍 <strong>Open to Global Remote / Hybrid Roles</strong></span>
+        </div>
+
+        <h3 style="font-size:16px;color:var(--text-primary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Executive Summary</h3>
+        <p style="margin-bottom:24px;">
+          Results-oriented Technical Project Manager with deep expertise in turning complex product visions and Figma UI/UX designs into high-velocity engineering delivery. Track record orchestrating multi-platform ecosystems across iOS, Android, web portals, and microservices backends. Highly adept in Agile/Scrum ceremonies, Work Breakdown Structure (WBS) deconstruction, INVEST-compliant user story writing with Gherkin acceptance criteria, cross-platform dependency mapping, UAT testing, and GDPR compliance.
+        </p>
+
+        <h3 style="font-size:16px;color:var(--text-primary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Core Competencies</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;background:var(--bg-surface-elevated);padding:16px;border-radius:12px;">
+          <div>
+            <strong>Agile Leadership:</strong> Scrum, Kanban, Sprint Planning, Backlog Refinement, Daily Standups, Sprint Retrospectives, Burndown &amp; Velocity Tracking.
+          </div>
+          <div>
+            <strong>Technical Literacy:</strong> RESTful APIs, State Machines, Mobile SDLC (App Store &amp; Play Store), Figma Dev Mode, CI/CD Coordination.
+          </div>
+          <div>
+            <strong>Delivery Governance:</strong> WBS Decomposition, Gherkin BDD Acceptance Criteria, QA Test Matrices, Defect Triaging, Risk Mitigation.
+          </div>
+          <div>
+            <strong>Tools &amp; Platforms:</strong> Jira, Linear, Confluence, Figma, GitHub, Postman, Slack, Notion, TestRail, Google Analytics.
+          </div>
+        </div>
+
+        <h3 style="font-size:16px;color:var(--text-primary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Professional Experience</h3>
+
+        <div style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--text-primary);">
+            <span>Technical Project Manager &amp; Delivery Lead — Svello (Swap Space)</span>
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--accent-teal);">2024 — Present</span>
+          </div>
+          <div style="font-style:italic;margin-bottom:6px;font-size:13px;">Multi-Platform Property Technology Ecosystem (Mobile &amp; Web)</div>
+          <ul style="padding-left:18px;margin-bottom:12px;">
+            <li>Managed the end-to-end delivery of 4 interconnected software platforms: Buyer Mobile App, Agent Mobile App, Agent Web Portal, and Master Admin &amp; Analytics Console.</li>
+            <li>Decomposed 40+ Figma design boards into modular epics, user stories, and technical sub-tasks across mobile, frontend, and backend squads.</li>
+            <li>Maintained a 100% on-time sprint milestone record, orchestrating daily standups and eliminating dependencies across 6 squads.</li>
+            <li>Authored comprehensive Gherkin acceptance criteria (Given/When/Then) and defined state machine transitions for offer pipelines in Saudi Riyal (SAR).</li>
+            <li>Coordinated QA test passes, UAT sign-offs, and store submission guidelines for Apple App Store and Google Play Console.</li>
+          </ul>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--text-primary);">
+            <span>Software Project Coordinator &amp; Scrum Lead — Technology Consulting</span>
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--accent-teal);">2022 — 2024</span>
+          </div>
+          <div style="font-style:italic;margin-bottom:6px;font-size:13px;">Custom Web &amp; Mobile Software Development</div>
+          <ul style="padding-left:18px;margin-bottom:12px;">
+            <li>Facilitated agile ceremonies for distributed squads of 8-15 engineers, maintaining predictable delivery velocity and sprint hygiene.</li>
+            <li>Bridged technical discussions between clients, designers, and engineering teams to eliminate scope creep.</li>
+            <li>Implemented standardized bug tracking and defect triaging workflows in Jira, cutting average bug turnaround time by 30%.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="portfolio.js"></script>
+
+<!-- Profile Picture File Picker -->
+<input
+  type="file"
+  id="profile-picture-input"
+  accept="image/*"
+  hidden
+>
+
+</body>
+</html>

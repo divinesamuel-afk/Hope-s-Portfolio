@@ -189,46 +189,19 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 
-  // ---------- Navigation Spy ----------
+  // ---------- Multi-page Navigation ----------
 
-  const sections = document.querySelectorAll(
-    'section[id], header[id], footer[id]'
-  );
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 
-  const navLinks = document.querySelectorAll('.navlinks a');
+  document.querySelectorAll('.navlinks a[data-page]').forEach(link => {
+    const isCurrentPage = link.getAttribute('href') === currentPage;
+    link.classList.toggle('active', isCurrentPage);
 
-  window.addEventListener('scroll', () => {
-
-    let currentId = '';
-
-    const scrollPos = window.scrollY + 120;
-
-    sections.forEach(section => {
-
-      const top = section.offsetTop;
-
-      const height = section.offsetHeight;
-
-      if (scrollPos >= top && scrollPos < top + height) {
-
-        currentId = section.getAttribute('id');
-
-      }
-
-    });
-
-    navLinks.forEach(link => {
-
-      link.classList.remove('active');
-
-      if (link.getAttribute('href') === `#${currentId}`) {
-
-        link.classList.add('active');
-
-      }
-
-    });
-
+    if (isCurrentPage) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
   });
 
 
